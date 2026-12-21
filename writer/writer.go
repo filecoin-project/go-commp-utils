@@ -98,7 +98,7 @@ func (w *Writer) Sum() (DataCIDSize, error) {
 	}
 
 	// process remaining bit of data
-	if lastLen != 0 {
+	if lastLen != 0 || rawLen == 0 {
 		if len(leaves) != 0 {
 			copy(w.buf[lastLen:], make([]byte, int(int64(CommPBuf)-lastLen)))
 			lastLen = int64(CommPBuf)
